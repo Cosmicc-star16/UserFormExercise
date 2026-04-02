@@ -1,0 +1,28 @@
+﻿@page "/user-form-demo"
+
+@using UserFormExercise.Models
+@using UserFormExercise.Components
+
+<h3>User Form Demo</h3>
+
+<UserForm Model="user"
+          OnSubmit="HandleSubmit"
+          SubmitButtonText="Save User" />
+
+@if (!string.IsNullOrEmpty(message))
+{
+    <div class="alert alert-success mt-3">
+        @message
+    </div>
+}
+
+@code {
+    private UserModel user = new();
+    private string message;
+
+    private void HandleSubmit(UserModel submittedUser)
+    {
+        message = $"User saved: {submittedUser.Name} ({submittedUser.Email})";
+        user = new();
+    }
+}
